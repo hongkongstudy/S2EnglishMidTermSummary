@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S2 Mid-year Exam (2026–2027) English 溫習總覽</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: #1e3a5f;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
+    }
+    .tab-btn[aria-selected="false"] {
+      color: #475569;
+    }
+    .tab-btn[aria-selected="false"]:hover {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+    .pill-active {
+      background-color: #1e3a5f;
+      color: #ffffff;
+      border-color: #1e3a5f;
+    }
+    .pill-inactive {
+      background-color: #ffffff;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+    .pill-inactive:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .item-checked {
+      background-color: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+    .item-unchecked {
+      background-color: #ffffff;
+      border-color: #e2e8f0;
+      color: #1e293b;
+    }
+    .item-unchecked:hover {
+      border-color: #94a3b8;
+      background-color: #f8fafc;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-700">
+            <span>True Light Girls' College</span>
+            <span class="text-slate-300">•</span>
+            <span>2026–2027</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 truncate mt-0.5">
+            S2 Mid-year Exam 英文科溫習總覽
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <a
+            href="https://drive.google.com/drive/folders/1lniTRNcn3UM4l1sEY5tbiTSEy-OMICku"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition-colors"
+          >
+            <i data-lucide="folder-open" class="w-4 h-4"></i>
+            <span>開啟 English 資料夾</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-70"></i>
+          </a>
+          <button
+            id="btn-open-reset"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 hover:text-slate-900 transition-colors"
+          >
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>重設進度</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div class="flex items-center justify-between sm:justify-start gap-3 sm:w-56 shrink-0">
+          <span class="text-xs font-semibold text-slate-600">Paper 5 溫習進度</span>
+          <span id="overall-progress-text" class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+            0 / 109 (0%)
+          </span>
+        </div>
+        <div class="flex-1 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="overall-progress-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-4 flex gap-1.5 overflow-x-auto pb-0.5" role="tablist" aria-label="主要導覽">
+        <button
+          id="tab-overview"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-tab="overview"
+          class="tab-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap"
+        >
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>考試總覽</span>
+        </button>
+        <button
+          id="tab-paper5"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="paper5"
+          class="tab-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap"
+        >
+          <i data-lucide="book-open-check" class="w-4 h-4"></i>
+          <span>Paper 5 考試範圍 (Parts A–F)</span>
+        </button>
+        <button
+          id="tab-drive"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="drive"
+          class="tab-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap"
+        >
+          <i data-lucide="hard-drive" class="w-4 h-4"></i>
+          <span>Google Drive 檔案庫</span>
+          <span id="drive-count-badge" class="ml-1 text-xs px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold">35</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- SECTION 1: OVERVIEW -->
+    <section id="panel-overview" class="space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">中二英文科五份考卷評核安排</h2>
+            <p class="text-sm text-slate-500 mt-0.5">資料來源：English-26-27-Reminders for Students.pdf 及 S2_Midyear_Exam_Scopes.pdf</p>
+          </div>
+          <a
+            href="https://drive.google.com/file/d/1PXF8AuRjTxFHYp09Cp9cMh0WEyfKjKDG/view?usp=drivesdk"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-700 hover:text-indigo-900"
+          >
+            <span>查看原版評核須知</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div id="papers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Paper 5 Quick Breakdown Cards -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Paper V: General English 六大考點進度</h2>
+            <p class="text-sm text-slate-500 mt-0.5">點擊下方卡片直接跳轉至對應部分開始溫習與勾選</p>
+          </div>
+          <button
+            id="btn-goto-paper5"
+            type="button"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 hover:text-indigo-900"
+          >
+            <span>查看完整 Paper 5 範圍</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="paper5-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- Top Priority Drive Files -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Paper 5 核心必溫捷徑</h2>
+            <p class="text-sm text-slate-500 mt-0.5">最直接對應 Mid-year Exam 範圍的課本、工作紙與模擬試卷</p>
+          </div>
+          <button
+            id="btn-goto-drive"
+            type="button"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 hover:text-indigo-900"
+          >
+            <span>瀏覽全部 35 個 Drive 檔案</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="quick-files-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PAPER 5 DETAILED SCOPE -->
+    <section id="panel-paper5" class="hidden space-y-6">
+      <!-- Part Jump Bar -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-semibold text-slate-500 mr-1">快速跳轉：</span>
+          <a href="#part-ab" class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 transition-colors">Part A &amp; B 生字 (50)</a>
+          <a href="#part-c" class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 transition-colors">Part C 時態 (10)</a>
+          <a href="#part-d" class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 transition-colors">Part D 短語動詞 (35)</a>
+          <a href="#part-e" class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 transition-colors">Part E 詞性 (9)</a>
+          <a href="#part-f" class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 transition-colors">Part F 句式改寫 (5)</a>
+        </div>
+        <a
+          href="https://drive.google.com/file/d/1Jjew0K5r15-r5mjTB7Y8ong3kBgIfuqf/view?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:text-indigo-900"
+        >
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          <span>開啟 Paper 5 Revision Scope PDF</span>
+        </a>
+      </div>
+
+      <!-- Part A & B -->
+      <div id="part-ab" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm scroll-mt-40">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">Part A &amp; B</span>
+              <h2 class="text-lg font-bold text-slate-900">Vocabulary I &amp; II（50 個必考詞彙）</h2>
+            </div>
+            <p class="text-sm text-slate-500 mt-1">範圍：Reading passages from Units 1, 2, 7, Focus 3（點擊單字可標記已掌握）</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="https://drive.google.com/file/d/1SoWoHrZSj77H0Wmn8J2mWnayvtSryOur/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-800 hover:border-indigo-200">
+              <i data-lucide="book" class="w-3.5 h-3.5"></i> Focus 3 教師書
+            </a>
+            <a href="https://drive.google.com/file/d/1VPfII_OR9-AWHXypq1VOFdz44DrIdU39/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-800 hover:border-indigo-200">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Focus 3 學生書
+            </a>
+            <a href="https://drive.google.com/file/d/1fui4933OPvodLW6yF-B7jvedDDnnVj1W/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-800 hover:border-indigo-200">
+              <i data-lucide="file-check" class="w-3.5 h-3.5"></i> Unit 1.1 工作紙
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="relative flex-1 max-w-sm">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="vocab-search"
+              type="text"
+              placeholder="搜尋生字（例如 resilience, iconic）..."
+              class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+          <div class="flex items-center gap-1.5" id="vocab-filter-group">
+            <button type="button" data-filter="all" class="vocab-filter-btn pill-active px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors">全部</button>
+            <button type="button" data-filter="todo" class="vocab-filter-btn pill-inactive px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors">未溫習</button>
+            <button type="button" data-filter="done" class="vocab-filter-btn pill-inactive px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors">已掌握</button>
+          </div>
+        </div>
+
+        <div id="vocab-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5"></div>
+      </div>
+
+      <!-- Part C -->
+      <div id="part-c" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm scroll-mt-40">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">Part C</span>
+              <h2 class="text-lg font-bold text-slate-900">Tenses（時態與主動／被動語態）</h2>
+            </div>
+            <p class="text-sm text-slate-500 mt-1">範圍：Active &amp; Passive voice (Grammar &amp; Usage Unit 5) 及 9 種必考時態</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="https://drive.google.com/file/d/1LSzAOtL5uTkv_UKafmoxppmj9Y7e0sIs/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-800 hover:border-indigo-200">
+              <i data-lucide="book" class="w-3.5 h-3.5"></i> JSGrammar2e_2B.pdf
+            </a>
+            <a href="https://drive.google.com/file/d/1u1gygXUnR6hk7BgQUuicosE-xwnLtuT1/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-800 hover:border-indigo-200">
+              <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i> 時態課堂筆記
+            </a>
+          </div>
+        </div>
+        <div id="tenses-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- Part D -->
+      <div id="part-d" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm scroll-mt-40">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Part D</span>
+              <h2 class="text-lg font-bold text-slate-900">Prepositions and Phrasal Verbs（35 個短語動詞）</h2>
+            </div>
+            <p class="text-sm text-slate-500 mt-1">範圍：Focus 3 P.89、P.156–157（點擊短語可標記已掌握）</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="https://drive.google.com/file/d/1btnM7WpZF6nJaeUsTbLqjNMQgZxyQyuQ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100">
+              <i data-lucide="file-check" class="w-3.5 h-3.5"></i> Focus P.156–157 工作紙
+            </a>
+            <a href="https://dashboard.blooket.com/set/68e3d76660ac4ec4a36d4b58" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-800 hover:border-indigo-200">
+              <i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i> Blooket 溫習遊戲
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="relative flex-1 max-w-sm">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="phrasal-search"
+              type="text"
+              placeholder="搜尋短語（例如 take, get, back）..."
+              class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+          <div class="flex items-center gap-1.5" id="phrasal-filter-group">
+            <button type="button" data-filter="all" class="phrasal-filter-btn pill-active px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors">全部</button>
+            <button type="button" data-filter="todo" class="phrasal-filter-btn pill-inactive px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors">未溫習</button>
+            <button type="button" data-filter="done" class="phrasal-filter-btn pill-inactive px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors">已掌握</button>
+          </div>
+        </div>
+
+        <div id="phrasal-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5"></div>
+      </div>
+
+      <!-- Part E -->
+      <div id="part-e" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm scroll-mt-40">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-100 text-violet-800">Part E</span>
+              <h2 class="text-lg font-bold text-slate-900">Word Forms（詞性與非謂語動詞）</h2>
+            </div>
+            <p class="text-sm text-slate-500 mt-1">範圍：Grammar &amp; Usage Units 11–13</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="https://drive.google.com/file/d/1pUaAa2M9ESLx7mtUMMDLuQGVCrS9WntV/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-violet-50 text-violet-900 border border-violet-200 hover:bg-violet-100">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Make / Let / Allow 筆記
+            </a>
+            <a href="https://drive.google.com/file/d/1LSzAOtL5uTkv_UKafmoxppmj9Y7e0sIs/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-800 hover:border-indigo-200">
+              <i data-lucide="book" class="w-3.5 h-3.5"></i> JSGrammar2e_2B.pdf
+            </a>
+          </div>
+        </div>
+        <div id="wordforms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- Part F -->
+      <div id="part-f" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm scroll-mt-40">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Part F</span>
+              <h2 class="text-lg font-bold text-slate-900">Sentence-rewriting（句式改寫）</h2>
+            </div>
+            <p class="text-sm text-slate-500 mt-1">範圍：Grammar &amp; Usage Units 5, 19, 21, 24–25、Focus Unit 7 及課堂工作紙</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="https://drive.google.com/file/d/13tuhFNLVsQSsccGl8gJabFyiBOUkLAAi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Linking Devices of Contrast 筆記
+            </a>
+            <a href="https://drive.google.com/file/d/1c5Zwl0sLRLMbMWsFDnuOph12NN-tFAEC/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-800 hover:border-indigo-200">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Paper 5 模擬試卷
+            </a>
+          </div>
+        </div>
+        <div id="rewriting-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: GOOGLE DRIVE RESOURCE LIBRARY -->
+    <section id="panel-drive" class="hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Google Drive 英文科溫習檔案庫</h2>
+            <p class="text-sm text-slate-500 mt-0.5">收錄 GiannaS2/English 資料夾所有有用檔案（連同 Study Hub 學生版課本），點擊直接開啟</p>
+          </div>
+          <div class="relative w-full md:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="drive-search"
+              type="text"
+              placeholder="搜尋檔名或考點（如 Phrasal, Proposal）..."
+              class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="drive-category-pills" class="flex flex-wrap gap-2 mb-5"></div>
+
+        <!-- Result Count -->
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
+          <span id="drive-results-summary">顯示 35 個檔案</span>
+          <span>提示：點擊卡片右上角可標記「已溫習」</span>
+        </div>
+
+        <!-- Resource Cards Grid -->
+        <div id="drive-files-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <div class="flex items-center gap-3 text-rose-600 mb-3">
+        <div class="p-2 rounded-full bg-rose-50">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <h3 class="text-base font-bold text-slate-900">確認重設所有溫習進度？</h3>
+      </div>
+      <p class="text-sm text-slate-600 mb-5">此操作會清除你在本網頁勾選的所有生字、短語動詞、文法考點及檔案閱讀記錄，但不會影響 Google Drive 內的任何檔案。</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">取消</button>
+        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-lg text-sm font-medium text-white bg-rose-600 hover:bg-rose-700 transition-colors">確認重設</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'tlgc_s2_eng_midyear_2627_v1';
+
+      // --- VERIFIED EXAM DATA ---
+      const EXAM_PAPERS = [
+        {
+          id: 'p1',
+          code: 'Paper 1',
+          name: 'Reading Comprehension',
+          duration: '1 小時',
+          marks: '50 分',
+          desc: '考核閱讀理解能力，包括推斷作者目的、指代詞（reference words）及篇章分析。',
+          actionTab: 'drive',
+          actionCategory: 'Paper 1 閱讀',
+          badgeClass: 'bg-sky-50 text-sky-800 border-sky-200'
+        },
+        {
+          id: 'p2',
+          code: 'Paper 2',
+          name: 'Writing',
+          duration: '1 小時',
+          marks: '100 分',
+          desc: '考核長文寫作（上學期課題涵蓋 Feature Article、Letter of Advice、Proposal）。',
+          actionTab: 'drive',
+          actionCategory: 'Paper 2 寫作',
+          badgeClass: 'bg-violet-50 text-violet-800 border-violet-200'
+        },
+        {
+          id: 'p3',
+          code: 'Paper 3',
+          name: 'Listening',
+          duration: '50 分鐘',
+          marks: '50 分',
+          desc: '考核聆聽理解與綜合技能（Integrated Skills Data File 及答題簿處理）。',
+          actionTab: 'drive',
+          actionCategory: 'Paper 3 聆聽',
+          badgeClass: 'bg-teal-50 text-teal-800 border-teal-200'
+        },
+        {
+          id: 'p4',
+          code: 'Paper 4',
+          name: 'Speaking',
+          duration: '持續評核',
+          marks: '50 分',
+          desc: '上學期包括 Healthy Lifestyle 個人演講（25 分）、Drama（15 分）及 ESD 參與（10 分）。',
+          actionTab: 'drive',
+          actionCategory: 'Paper 4 口試與音檔',
+          badgeClass: 'bg-amber-50 text-amber-800 border-amber-200'
+        },
+        {
+          id: 'p5',
+          code: 'Paper 5',
+          name: 'General English',
+          duration: '45 分鐘',
+          marks: '50 分',
+          desc: '核心文法與詞彙卷，完整涵蓋 Parts A–F（生字、時態、短語動詞、詞性、句式改寫）。',
+          actionTab: 'paper5',
+          actionCategory: null,
+          badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200'
+        }
+      ];
+
+      const VOCAB_ITEMS = [
+        'attitude', 'physical', 'ethical', 'appearance',
+        'stuck', 'vain', 'reliable', 'shallow',
+        'associated with', 'go with the flow', 'sensuous', 'distressing',
+        'imitate', 'decisive', 'intrude', 'rebellion',
+        'sequence', 'therapists', 'revolutionary', 'inexpensive',
+        'took off', 'down-to-earth', 'resilience', 'emerged',
+        'manual', 'opponent', 'routine', 'motivation',
+        'review', 'old-fashioned', 'entertaining', 'disappoint',
+        'release', 'encouraging', 'sympathy', 'imagination',
+        'iconic', 'peace of mind', 'sense of belonging', 'cutting-edge style',
+        'fashionistas', 'accompany', 'preparing', 'blur',
+        'tournament', 'ritual', 'engage', 'practical',
+        'impress', 'comfortable in one’s own skin'
+      ];
+
+      const TENSE_ITEMS = [
+        { id: 'c1', label: 'Active Voice & Passive Voice', note: 'Grammar & Usage Unit 5' },
+        { id: 'c2', label: 'Simple Present', note: '一般現在式' },
+        { id: 'c3', label: 'Simple Past', note: '一般過去式' },
+        { id: 'c4', label: 'Simple Future', note: '一般將來式' },
+        { id: 'c5', label: 'Present Continuous', note: '現在進行式' },
+        { id: 'c6', label: 'Past Continuous', note: '過去進行式' },
+        { id: 'c7', label: 'Present Perfect', note: '現在完成式' },
+        { id: 'c8', label: 'Past Perfect', note: '過去完成式' },
+        { id: 'c9', label: 'Present Perfect Continuous', note: '現在完成進行式' },
+        { id: 'c10', label: 'Past Perfect Continuous', note: '過去完成進行式' }
+      ];
+
+      const PHRASAL_ITEMS = [
+        'open to new ideas', 'back someone up', 'break up with', 'get rid of',
+        'let someone down', 'try something out', 'get on well with', 'take part in',
+        'come first / last in', 'be into something', 'interested in', 'look after someone',
+        'beat oneself up', 'be made of / from', 'vote for someone', 'take up',
+        'cheer someone on', 'play the part of', 'go ahead', 'Keep / get in shape',
+        'nominate for something', 'lose touch with someone', 'talk someone into something', 'make improvement in',
+        'mess up', 'carry on', 'sign up for', 'turn up',
+        'work out', 'worry about', 'look for something', 'wear off',
+        'take on challenges', 'proud of', 'hang out with someone'
+      ];
+
+      const WORDFORM_ITEMS = [
+        { id: 'e1', label: 'Nouns', note: '名詞變化' },
+        { id: 'e2', label: 'Verbs', note: '動詞變化' },
+        { id: 'e3', label: 'Adjectives', note: '形容詞變化' },
+        { id: 'e4', label: 'Adverbs', note: '副詞變化' },
+        { id: 'e5', label: 'Gerunds (-ing)', note: '動名詞（Units 11–13）' },
+        { id: 'e6', label: 'Present Participles', note: '現在分詞' },
+        { id: 'e7', label: 'Past Participles', note: '過去分詞' },
+        { id: 'e8', label: 'To-infinitives', note: '帶 to 不定詞（如 allow sb to do）' },
+        { id: 'e9', label: 'Bare Infinitives', note: '不帶 to 不定詞（如 make / let sb do）' }
+      ];
+
+      const REWRITING_ITEMS = [
+        { id: 'f1', label: 'Relative clauses (who, whom, which, where)', source: 'Grammar & Usage Unit 19' },
+        { id: 'f2', label: 'Clauses / phrases of contrast & concession (due to, in order to, so as to, since)', source: 'Grammar & Usage Units 24–25' },
+        { id: 'f3', label: 'Despite + noun phrase / Although', source: '課堂工作紙 (Linking Devices of Contrast)' },
+        { id: 'f4', label: 'The passive voice', source: 'Grammar & Usage Unit 5' },
+        { id: 'f5', label: 'Reported Speech', source: 'Grammar Unit 21 & Focus Unit 7' }
+      ];
+
+      const DRIVE_FILES = [
+        // Paper 5 核心必溫
+        { id: 'df1', title: 'English-Midyear Exam-Paper5 Revision Scope.pdf', category: 'Paper 5 核心', priority: '必溫', mapping: 'Parts A–F 總範圍', desc: 'Paper 5 考試範圍清單原檔（附課堂備註）。', url: 'https://drive.google.com/file/d/1Jjew0K5r15-r5mjTB7Y8ong3kBgIfuqf/view?usp=drivesdk' },
+        { id: 'df2', title: 'focus_second_edition_3_teachers_book..pdf', category: 'Paper 5 核心', priority: '必溫', mapping: 'Parts A–B, D, F', desc: 'Focus 3 教師用書，涵蓋 Units 1, 2, 7 課文生字、P.89 & 156–157 短語及 Unit 7 Reported Speech。', url: 'https://drive.google.com/file/d/1SoWoHrZSj77H0Wmn8J2mWnayvtSryOur/view?usp=drivesdk' },
+        { id: 'df3', title: 'English-Focus Second Edition 3-Students Book.pdf', category: 'Paper 5 核心', priority: '必溫', mapping: 'Parts A–B, D, F（位於 Study Hub）', desc: 'Focus 3 學生版課本，方便直接重溫 Units 1, 2, 7 原文篇章。', url: 'https://drive.google.com/file/d/1VPfII_OR9-AWHXypq1VOFdz44DrIdU39/view?usp=drivesdk' },
+        { id: 'df4', title: 'JSGrammar2e_2B.pdf', category: 'Paper 5 核心', priority: '必溫', mapping: 'Parts C, E, F', desc: 'Grammar & Usage 文法課本（對應 Unit 5 被動語態、Units 11–13 詞性與不定詞、Units 19, 21, 24–25 句式改寫）。', url: 'https://drive.google.com/file/d/1LSzAOtL5uTkv_UKafmoxppmj9Y7e0sIs/view?usp=drivesdk' },
+        { id: 'df5', title: 'English-Developing Skills.zip', category: 'Paper 5 核心', priority: '實用', mapping: 'Parts C, E, F', desc: 'Developing Skills 文法教材壓縮檔，可配合單元溫習。', url: 'https://drive.google.com/file/d/14K3o-FE-mQ-NRM3Mj0yNdhU7O6YL3jG4/view?usp=drivesdk' },
+        { id: 'df6', title: 'English-Phrasal Verbs-Focus p156-157-已完成.pdf', category: 'Paper 5 核心', priority: '必溫', mapping: 'Part D 短語動詞', desc: '直接對應 Focus 3 P.156–157 短語動詞工作紙，含定義、例句及 Blooket 溫習連結。', url: 'https://drive.google.com/file/d/1btnM7WpZF6nJaeUsTbLqjNMQgZxyQyuQ/view?usp=drivesdk' },
+        { id: 'df7', title: 'English-Grammar Notes-Linking Devices of Contrast.pdf', category: 'Paper 5 核心', priority: '必溫', mapping: 'Part F 句式改寫', desc: '專攻 Although / Even though / Despite / In spite of 筆記與句式改寫練習。', url: 'https://drive.google.com/file/d/13tuhFNLVsQSsccGl8gJabFyiBOUkLAAi/view?usp=drivesdk' },
+        { id: 'df8', title: 'English-Grammar Notes-Make Let Allow.pdf', category: 'Paper 5 核心', priority: '必溫', mapping: 'Part E 不定詞與被動語態', desc: '整理 Make / Let / Allow 接 bare infinitive / to-infinitive 及 be made to 用法。', url: 'https://drive.google.com/file/d/1pUaAa2M9ESLx7mtUMMDLuQGVCrS9WntV/view?usp=drivesdk' },
+        { id: 'df9', title: 'English-Sample Paper.pdf', category: 'Paper 5 核心', priority: '必溫', mapping: 'Parts A–F 操卷必備', desc: 'Paper 5 General English 模擬試卷（45 分鐘），題型與大考結構一致。', url: 'https://drive.google.com/file/d/1c5Zwl0sLRLMbMWsFDnuOph12NN-tFAEC/view?usp=drivesdk' },
+        { id: 'df10', title: 'English-First Term Test-Paper5 General English-Question Paper.pdf', category: 'Paper 5 核心', priority: '必溫', mapping: 'Parts A–F 真題操練', desc: '上學期統測 Paper 5 真題，適合限時重做與對照重疊考點。', url: 'https://drive.google.com/file/d/1zOcQVSLVf8_bceTuTHL3pacdI9IZX9se/view?usp=drivesdk' },
+        { id: 'df11', title: 'English-First Term Test-Paper5 Revision Scope.pdf', category: 'Paper 5 核心', priority: '參考', mapping: 'Parts A–F 舊範圍對照', desc: '上學期統測 Paper 5 範圍，可用來核對重疊必考字彙與文法。', url: 'https://drive.google.com/file/d/14ALl1LNzdarclD0O8ZzzgdVFyTe8VP8X/view?usp=drivesdk' },
+        { id: 'df12', title: 'English-Unit 1.1-Pre-Lesson Worksheet A.pdf', category: 'Paper 5 核心', priority: '實用', mapping: 'Part A/B Unit 1 生字', desc: 'Unit 1.1 (A New Look) 生字預習工作紙（空白／練習版）。', url: 'https://drive.google.com/file/d/1L-ihfW-QzODrZYMf1QPIM8BMu5qWllPN/view?usp=drivesdk' },
+        { id: 'df13', title: 'English-Unit 1.1-Pre-Lesson Worksheet-Marked.pdf', category: 'Paper 5 核心', priority: '實用', mapping: 'Part A/B Unit 1 生字', desc: 'Unit 1.1 已批改工作紙（涵蓋 vain, shallow, down-to-earth, go with the flow, comfortable in my own skin）。', url: 'https://drive.google.com/file/d/1fui4933OPvodLW6yF-B7jvedDDnnVj1W/view?usp=drivesdk' },
+        { id: 'df14', title: 'English-Unit 1.4-Pre-Lesson Worksheet-Marked.pdf', category: 'Paper 5 核心', priority: '實用', mapping: 'Part A/B Unit 1 生字', desc: 'Unit 1.4 (Icons of Fashion) 已批改工作紙（涵蓋 cutting-edge 等複合形容詞）。', url: 'https://drive.google.com/file/d/1BcypEgMTJ14HGdL8KCZ-DrUXeavsUiy8/view?usp=drivesdk' },
+        { id: 'df15', title: 'English-Notebook-另一本.pdf', category: 'Paper 5 核心', priority: '實用', mapping: 'Part C 時態與詞彙', desc: '課堂筆記，整理 Present Perfect、Past Perfect vs Simple Past、When/While 及形容詞。', url: 'https://drive.google.com/file/d/1u1gygXUnR6hk7BgQUuicosE-xwnLtuT1/view?usp=drivesdk' },
+
+        // Paper 1 閱讀
+        { id: 'df16', title: 'English-Paper1-Reading Skills Revision.pdf', category: 'Paper 1 閱讀', priority: '必溫', mapping: 'Paper 1 閱讀技巧', desc: '閱讀技巧總溫習：推斷作者目的（writer\'s purpose）及指代詞（reference words）。', url: 'https://drive.google.com/file/d/1ZcyCq2AJxBgvrTN9UNqCXkMPgZYHgtj5/view?usp=drivesdk' },
+        { id: 'df17', title: 'English-First Term Test-Paper1 Reading Passages.pdf', category: 'Paper 1 閱讀', priority: '實用', mapping: 'Paper 1 統測篇章', desc: '上學期統測 Paper 1 閱讀理解篇章。', url: 'https://drive.google.com/file/d/15MQiK5d-Y5Ld4rFZAqFluHW9cklYDdip/view?usp=drivesdk' },
+        { id: 'df18', title: 'English-Paper1-UT.pdf', category: 'Paper 1 閱讀', priority: '實用', mapping: 'Paper 1 統測試卷', desc: 'Paper 1 統測完整試卷，適合重溫題型與答題技巧。', url: 'https://drive.google.com/file/d/1o2wvL1gjqDiu7pddWvUl2G9-JeIMA85e/view?usp=drivesdk' },
+        { id: 'df19', title: 'English-Reading Comprehension Exercise.pdf', category: 'Paper 1 閱讀', priority: '實用', mapping: 'Paper 1 閱讀練習', desc: '閱讀理解練習一（Comics in Education）原題。', url: 'https://drive.google.com/file/d/1zUIShGFqV6qTKXT0pB7cMJbkpMfpqfSR/view?usp=drivesdk' },
+        { id: 'df20', title: 'English-Reading Comprehension-Ex1-Marked.pdf', category: 'Paper 1 閱讀', priority: '實用', mapping: 'Paper 1 已批改答案', desc: '閱讀理解練習一已批改版本，可核對錯題。', url: 'https://drive.google.com/file/d/1IDQTE0G2PqWA4Rr-wV_gLxaIc1uAM87n/view?usp=drivesdk' },
+        { id: 'df21', title: 'English-Reading Comprehension-Ex2-已完成.pdf', category: 'Paper 1 閱讀', priority: '實用', mapping: 'Paper 1 練習二', desc: '閱讀理解練習二已完成版本。', url: 'https://drive.google.com/file/d/1UuLJ_N7hsjMMDi63H2MyubCkCLEH7sDt/view?usp=drivesdk' },
+
+        // Paper 2 寫作
+        { id: 'df22', title: 'English-Writing a Feature Article.pdf', category: 'Paper 2 寫作', priority: '實用', mapping: 'Paper 2 專題文章', desc: 'Feature Article 寫作指引與結構工作紙。', url: 'https://drive.google.com/file/d/1aVro8yjm9wItdvPkLsJ1gsHlHMp1C19Y/view?usp=drivesdk' },
+        { id: 'df23', title: 'English-Writing a Feature Article-另一份.pdf', category: 'Paper 2 寫作', priority: '參考', mapping: 'Paper 2 專題文章', desc: 'Feature Article 補充工作紙。', url: 'https://drive.google.com/file/d/1vXRzC8aG08SqTnjFXDHe33shvtfM8tDM/view?usp=drivesdk' },
+        { id: 'df24', title: 'English-Writing a Feature Article-已完成.pdf', category: 'Paper 2 寫作', priority: '實用', mapping: 'Paper 2 專題文章', desc: '已完成的 Feature Article 寫作練習。', url: 'https://drive.google.com/file/d/1Z1ilgwQ9chFI3eKYX8AUgaWIAPSLTzuQ/view?usp=drivesdk' },
+        { id: 'df25', title: 'English-Feature Article-Sample-Nick Vujicic.pdf', category: 'Paper 2 寫作', priority: '實用', mapping: 'Paper 2 範文', desc: 'Feature Article 高分參考範文（Nick Vujicic）。', url: 'https://drive.google.com/file/d/1V_QXesoAq2phzoYip-eSteckuemQeUeU/view?usp=drivesdk' },
+        { id: 'df26', title: 'English-Writing 3-Writing Proposals-已完成.pdf', category: 'Paper 2 寫作', priority: '實用', mapping: 'Paper 2 建議書', desc: 'Term 1 Writing 3 建議書（Proposal）寫作格式與已完成稿件。', url: 'https://drive.google.com/file/d/1hifkbIkDNI8GGbV8RnPAdJanqDgIeIay/view?usp=drivesdk' },
+        { id: 'df27', title: 'English-Writing Proposals-Email Draft Template-已完成.pdf', category: 'Paper 2 寫作', priority: '實用', mapping: 'Paper 2 電郵範本', desc: '建議書電郵格式範本（Template）。', url: 'https://drive.google.com/file/d/1fHW8R--vtpEU5lxU-I4SpbBi4u5BnnDb/view?usp=drivesdk' },
+        { id: 'df28', title: 'English-Film Vocabulary and Adjectives-Notes.pdf', category: 'Paper 2 寫作', priority: '實用', mapping: '寫作及閱讀詞彙', desc: '電影詞彙、程度副詞及人物／特效形容詞筆記，有助提升寫作文采。', url: 'https://drive.google.com/file/d/1lafVncTLDS5_YxN4uvQgZIj-kwDsWZy-/view?usp=drivesdk' },
+
+        // Paper 3 聆聽
+        { id: 'df29', title: 'English-First Term Test-Paper3 Listening and Integrated Skills-Data File.pdf', category: 'Paper 3 聆聽', priority: '實用', mapping: 'Paper 3 資料檔', desc: '上學期統測 Paper 3 綜合技能 Data File，熟習整合資料格式。', url: 'https://drive.google.com/file/d/1AsAR3xNbOpZe6kZC3xHZotcbR2tbiUNz/view?usp=drivesdk' },
+        { id: 'df30', title: 'English-First Term Test-Paper3 Listening and Integrated Skills-QA Book-已完成.pdf', category: 'Paper 3 聆聽', priority: '實用', mapping: 'Paper 3 答題簿', desc: '上學期統測 Paper 3 答題簿已完成版本。', url: 'https://drive.google.com/file/d/1JT36Od33dc-YqLOocssvwhwF0pvbeCwL/view?usp=drivesdk' },
+
+        // Paper 4 口試與音檔
+        { id: 'df31', title: 'English-Group Project-Healthy Lifestyle-Presentation Guidelines.pdf', category: 'Paper 4 口試與音檔', priority: '實用', mapping: 'Paper 4 個人演講', desc: '上學期 Healthy Lifestyle 個人演講（佔 25 分）評核指引。', url: 'https://drive.google.com/file/d/1Y6vKLVn3EF9Ozdnra7zAZzZ6mhmDkw5x/view?usp=drivesdk' },
+        { id: 'df32', title: 'English-26-27-Reminders for Students.pdf', category: 'Paper 4 口試與音檔', priority: '參考', mapping: '全科評核比重與時限', desc: '全年英文科功課、各卷分數比重、寫作評分標準及測考日期。', url: 'https://drive.google.com/file/d/1PXF8AuRjTxFHYp09Cp9cMh0WEyfKjKDG/view?usp=drivesdk' },
+        { id: 'df33', title: 'English-Podcast-Ep1.mp3', category: 'Paper 4 口試與音檔', priority: '參考', mapping: '溫習音檔 Ep1', desc: '英文科溫習 Podcast 第 1 集音檔。', url: 'https://drive.google.com/file/d/10JH7vazIeqEaNohIw9iw_3QpsDQqHeEY/view?usp=drivesdk' },
+        { id: 'df34', title: 'English-Podcast-Ep2.mp3', category: 'Paper 4 口試與音檔', priority: '參考', mapping: '溫習音檔 Ep2', desc: '英文科溫習 Podcast 第 2 集音檔。', url: 'https://drive.google.com/file/d/1eowqOJg0_DImX2wTPv7y7SG-3YtGWc6X/view?usp=drivesdk' },
+        { id: 'df35', title: 'English-Podcast-Ep3.mp3', category: 'Paper 4 口試與音檔', priority: '參考', mapping: '溫習音檔 Ep3', desc: '英文科溫習 Podcast 第 3 集音檔。', url: 'https://drive.google.com/file/d/1SdC0wJ2NKLL9Qm9PpCbNKZhC5igsL3Pu/view?usp=drivesdk' }
+      ];
+
+      const DRIVE_CATEGORIES = [
+        '全部',
+        'Paper 5 核心',
+        'Paper 1 閱讀',
+        'Paper 2 寫作',
+        'Paper 3 聆聽',
+        'Paper 4 口試與音檔'
+      ];
+
+      // --- STATE ---
+      let state = {
+        activeTab: 'overview',
+        checked: {}, // key -> true
+        vocabSearch: '',
+        vocabFilter: 'all',
+        phrasalSearch: '',
+        phrasalFilter: 'all',
+        driveSearch: '',
+        driveCategory: '全部'
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed.checked === 'object') {
+              state.checked = parsed.checked;
+            }
+          }
+        } catch (e) {
+          // Ignore storage errors in restricted environments
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ checked: state.checked }));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function toggleChecked(key) {
+        if (state.checked[key]) {
+          delete state.checked[key];
+        } else {
+          state.checked[key] = true;
+        }
+        saveState();
+        renderAll();
+      }
+
+      function setActiveTab(tabName, driveCat) {
+        state.activeTab = tabName;
+        if (driveCat) {
+          state.driveCategory = driveCat;
+        }
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.setAttribute('aria-selected', btn.dataset.tab === tabName ? 'true' : 'false');
+        });
+        document.getElementById('panel-overview').classList.toggle('hidden', tabName !== 'overview');
+        document.getElementById('panel-paper5').classList.toggle('hidden', tabName !== 'paper5');
+        document.getElementById('panel-drive').classList.toggle('hidden', tabName !== 'drive');
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // --- PROGRESS CALCULATIONS ---
+      function getPartStats() {
+        const vocabDone = VOCAB_ITEMS.filter((_, idx) => state.checked['vocab_' + idx]).length;
+        const tensesDone = TENSE_ITEMS.filter((t) => state.checked[t.id]).length;
+        const phrasalDone = PHRASAL_ITEMS.filter((_, idx) => state.checked['phrasal_' + idx]).length;
+        const wfDone = WORDFORM_ITEMS.filter((w) => state.checked[w.id]).length;
+        const rwDone = REWRITING_ITEMS.filter((r) => state.checked[r.id]).length;
+
+        const total = VOCAB_ITEMS.length + TENSE_ITEMS.length + PHRASAL_ITEMS.length + WORDFORM_ITEMS.length + REWRITING_ITEMS.length;
+        const done = vocabDone + tensesDone + phrasalDone + wfDone + rwDone;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        return {
+          total,
+          done,
+          pct,
+          parts: [
+            { title: 'Part A & B: Vocabulary', sub: 'Focus 3 Units 1, 2, 7', done: vocabDone, total: VOCAB_ITEMS.length, anchor: 'part-ab', color: 'bg-indigo-600' },
+            { title: 'Part C: Tenses', sub: 'Active/Passive & 9 種時態', done: tensesDone, total: TENSE_ITEMS.length, anchor: 'part-c', color: 'bg-sky-600' },
+            { title: 'Part D: Phrasal Verbs', sub: 'Focus 3 P.89, 156–157', done: phrasalDone, total: PHRASAL_ITEMS.length, anchor: 'part-d', color: 'bg-amber-600' },
+            { title: 'Part E: Word Forms', sub: 'Grammar & Usage Units 11–13', done: wfDone, total: WORDFORM_ITEMS.length, anchor: 'part-e', color: 'bg-violet-600' },
+            { title: 'Part F: Sentence-rewriting', sub: 'Units 5, 19, 21, 24–25 & WS', done: rwDone, total: REWRITING_ITEMS.length, anchor: 'part-f', color: 'bg-rose-600' }
+          ]
+        };
+      }
+
+      function renderProgressHeader() {
+        const stats = getPartStats();
+        const textEl = document.getElementById('overall-progress-text');
+        const barEl = document.getElementById('overall-progress-bar');
+        textEl.textContent = `${stats.done} / ${stats.total} (${stats.pct}%)`;
+        barEl.style.width = `${stats.pct}%`;
+      }
+
+      // --- RENDER OVERVIEW ---
+      function renderOverview() {
+        const papersGrid = document.getElementById('papers-grid');
+        papersGrid.innerHTML = EXAM_PAPERS.map((p) => `
+          <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between bg-slate-50/50 hover:bg-white hover:shadow-sm transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${p.badgeClass}">${escapeHtml(p.code)}</span>
+                <span class="text-xs font-medium text-slate-500">${escapeHtml(p.duration)} · ${escapeHtml(p.marks)}</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base">${escapeHtml(p.name)}</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(p.desc)}</p>
+            </div>
+            <button
+              type="button"
+              data-jump-tab="${p.actionTab}"
+              data-jump-cat="${p.actionCategory || ''}"
+              class="paper-jump-btn mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900"
+            >
+              <span>${p.actionTab === 'paper5' ? '開啟 Paper 5 詳細範圍' : '查看相關 Drive 資源'}</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `).join('');
+
+        const stats = getPartStats();
+        const p5Summary = document.getElementById('paper5-summary-grid');
+        p5Summary.innerHTML = stats.parts.map((pt) => {
+          const pct = pt.total > 0 ? Math.round((pt.done / pt.total) * 100) : 0;
+          return `
+            <button
+              type="button"
+              data-jump-anchor="${pt.anchor}"
+              class="p5-anchor-btn text-left border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:bg-indigo-50/30 transition-all"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-slate-900">${escapeHtml(pt.title)}</span>
+                <span class="text-xs font-semibold text-slate-600">${pt.done}/${pt.total}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(pt.sub)}</p>
+              <div class="mt-3 h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${pt.color} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        const quickFiles = DRIVE_FILES.filter((f) => f.category === 'Paper 5 核心' && f.priority === '必溫').slice(0, 6);
+        const quickGrid = document.getElementById('quick-files-grid');
+        quickGrid.innerHTML = quickFiles.map((f) => `
+          <a
+            href="${f.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-start justify-between gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/30 transition-all group"
+          >
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">必溫</span>
+                <span class="text-xs font-medium text-indigo-700">${escapeHtml(f.mapping)}</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-900 truncate group-hover:text-indigo-800">${escapeHtml(f.title)}</p>
+              <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">${escapeHtml(f.desc)}</p>
+            </div>
+            <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-indigo-700 shrink-0 mt-1"></i>
+          </a>
+        `).join('');
+      }
+
+      // --- RENDER PAPER 5 ---
+      function renderPaper5() {
+        // Vocab
+        const vQuery = state.vocabSearch.trim().toLowerCase();
+        const vocabGrid = document.getElementById('vocab-grid');
+        const filteredVocab = VOCAB_ITEMS.map((word, idx) => ({ word, key: 'vocab_' + idx, num: idx + 1 })).filter((item) => {
+          const isDone = Boolean(state.checked[item.key]);
+          if (state.vocabFilter === 'done' && !isDone) return false;
+          if (state.vocabFilter === 'todo' && isDone) return false;
+          if (vQuery && !item.word.toLowerCase().includes(vQuery)) return false;
+          return true;
+        });
+
+        if (filteredVocab.length === 0) {
+          vocabGrid.innerHTML = '<div class="col-span-full text-center py-6 text-sm text-slate-400">沒有符合條件的詞彙</div>';
+        } else {
+          vocabGrid.innerHTML = filteredVocab.map((item) => {
+            const isDone = Boolean(state.checked[item.key]);
+            return `
+              <button
+                type="button"
+                data-check-key="${item.key}"
+                class="check-toggle-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-left text-sm font-medium transition-all ${isDone ? 'item-checked' : 'item-unchecked'}"
+              >
+                <span class="truncate"><span class="text-xs opacity-50 mr-1">${item.num}.</span>${escapeHtml(item.word)}</span>
+                <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-4 h-4 shrink-0 ${isDone ? 'text-emerald-600' : 'text-slate-300'}"></i>
+              </button>
+            `;
+          }).join('');
+        }
+
+        // Tenses
+        const tensesGrid = document.getElementById('tenses-grid');
+        tensesGrid.innerHTML = TENSE_ITEMS.map((item) => {
+          const isDone = Boolean(state.checked[item.id]);
+          return `
+            <button
+              type="button"
+              data-check-key="${item.id}"
+              class="check-toggle-btn flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl border text-left transition-all ${isDone ? 'item-checked' : 'item-unchecked'}"
+            >
+              <div class="min-w-0">
+                <div class="text-sm font-semibold truncate">${escapeHtml(item.label)}</div>
+                <div class="text-xs opacity-70 mt-0.5">${escapeHtml(item.note)}</div>
+              </div>
+              <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-4 h-4 shrink-0 ${isDone ? 'text-emerald-600' : 'text-slate-300'}"></i>
+            </button>
+          `;
+        }).join('');
+
+        // Phrasal Verbs
+        const pQuery = state.phrasalSearch.trim().toLowerCase();
+        const phrasalGrid = document.getElementById('phrasal-grid');
+        const filteredPhrasal = PHRASAL_ITEMS.map((phrase, idx) => ({ phrase, key: 'phrasal_' + idx, num: idx + 1 })).filter((item) => {
+          const isDone = Boolean(state.checked[item.key]);
+          if (state.phrasalFilter === 'done' && !isDone) return false;
+          if (state.phrasalFilter === 'todo' && isDone) return false;
+          if (pQuery && !item.phrase.toLowerCase().includes(pQuery)) return false;
+          return true;
+        });
+
+        if (filteredPhrasal.length === 0) {
+          phrasalGrid.innerHTML = '<div class="col-span-full text-center py-6 text-sm text-slate-400">沒有符合條件的短語動詞</div>';
+        } else {
+          phrasalGrid.innerHTML = filteredPhrasal.map((item) => {
+            const isDone = Boolean(state.checked[item.key]);
+            return `
+              <button
+                type="button"
+                data-check-key="${item.key}"
+                class="check-toggle-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-left text-sm font-medium transition-all ${isDone ? 'item-checked' : 'item-unchecked'}"
+              >
+                <span class="truncate"><span class="text-xs opacity-50 mr-1">${item.num}.</span>${escapeHtml(item.phrase)}</span>
+                <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-4 h-4 shrink-0 ${isDone ? 'text-emerald-600' : 'text-slate-300'}"></i>
+              </button>
+            `;
+          }).join('');
+        }
+
+        // Word Forms
+        const wfGrid = document.getElementById('wordforms-grid');
+        wfGrid.innerHTML = WORDFORM_ITEMS.map((item) => {
+          const isDone = Boolean(state.checked[item.id]);
+          return `
+            <button
+              type="button"
+              data-check-key="${item.id}"
+              class="check-toggle-btn flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl border text-left transition-all ${isDone ? 'item-checked' : 'item-unchecked'}"
+            >
+              <div class="min-w-0">
+                <div class="text-sm font-semibold truncate">${escapeHtml(item.label)}</div>
+                <div class="text-xs opacity-70 mt-0.5">${escapeHtml(item.note)}</div>
+              </div>
+              <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-4 h-4 shrink-0 ${isDone ? 'text-emerald-600' : 'text-slate-300'}"></i>
+            </button>
+          `;
+        }).join('');
+
+        // Rewriting
+        const rwGrid = document.getElementById('rewriting-grid');
+        rwGrid.innerHTML = REWRITING_ITEMS.map((item) => {
+          const isDone = Boolean(state.checked[item.id]);
+          return `
+            <button
+              type="button"
+              data-check-key="${item.id}"
+              class="check-toggle-btn flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl border text-left transition-all ${isDone ? 'item-checked' : 'item-unchecked'}"
+            >
+              <div class="min-w-0">
+                <div class="text-sm font-semibold">${escapeHtml(item.label)}</div>
+                <div class="text-xs opacity-75 mt-1">${escapeHtml(item.source)}</div>
+              </div>
+              <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-5 h-5 shrink-0 ${isDone ? 'text-emerald-600' : 'text-slate-300'}"></i>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // --- RENDER DRIVE LIBRARY ---
+      function renderDrive() {
+        const pillsContainer = document.getElementById('drive-category-pills');
+        pillsContainer.innerHTML = DRIVE_CATEGORIES.map((cat) => {
+          const count = cat === '全部' ? DRIVE_FILES.length : DRIVE_FILES.filter((f) => f.category === cat).length;
+          const isActive = state.driveCategory === cat;
+          return `
+            <button
+              type="button"
+              data-drive-cat="${escapeHtml(cat)}"
+              class="drive-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${isActive ? 'pill-active' : 'pill-inactive'}"
+            >
+              ${escapeHtml(cat)} (${count})
+            </button>
+          `;
+        }).join('');
+
+        const q = state.driveSearch.trim().toLowerCase();
+        const filtered = DRIVE_FILES.filter((f) => {
+          if (state.driveCategory !== '全部' && f.category !== state.driveCategory) return false;
+          if (q) {
+            const hay = `${f.title} ${f.mapping} ${f.desc} ${f.category}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('drive-results-summary').textContent = `顯示 ${filtered.length} / ${DRIVE_FILES.length} 個檔案`;
+
+        const grid = document.getElementById('drive-files-grid');
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div class="col-span-full text-center py-10 text-sm text-slate-400">找不到符合條件的 Google Drive 檔案</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map((f) => {
+          const isDone = Boolean(state.checked[f.id]);
+          const priorityBadge =
+            f.priority === '必溫'
+              ? 'bg-rose-50 text-rose-700 border-rose-200'
+              : f.priority === '實用'
+              ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+              : 'bg-slate-100 text-slate-600 border-slate-200';
+          return `
+            <div class="rounded-xl border p-4 flex flex-col justify-between transition-all ${isDone ? 'bg-emerald-50/40 border-emerald-200' : 'bg-white border-slate-200 hover:border-slate-300'}">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded text-[11px] font-bold border ${priorityBadge}">${escapeHtml(f.priority)}</span>
+                    <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-700">${escapeHtml(f.category)}</span>
+                    <span class="text-xs font-medium text-indigo-700">${escapeHtml(f.mapping)}</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-check-key="${f.id}"
+                    title="${isDone ? '取消已溫習標記' : '標記為已溫習'}"
+                    class="check-toggle-btn inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium border transition-colors shrink-0 ${isDone ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-slate-50 text-slate-500 border-slate-200 hover:text-slate-800'}"
+                  >
+                    <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i>
+                    <span>${isDone ? '已溫習' : '標記'}</span>
+                  </button>
+                </div>
+                <h3 class="text-sm font-bold text-slate-900 break-all">${escapeHtml(f.title)}</h3>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(f.desc)}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-end">
+                <a
+                  href="${f.url}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"
+                >
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  <span>在 Google Drive 開啟</span>
+                </a>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        renderProgressHeader();
+        renderOverview();
+        renderPaper5();
+        renderDrive();
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // --- EVENT LISTENERS ---
+      function bindEvents() {
+        // Main tabs
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+        });
+
+        document.getElementById('btn-goto-paper5').addEventListener('click', () => setActiveTab('paper5'));
+        document.getElementById('btn-goto-drive').addEventListener('click', () => setActiveTab('drive', '全部'));
+
+        // Search inputs
+        document.getElementById('vocab-search').addEventListener('input', (e) => {
+          state.vocabSearch = e.target.value;
+          renderPaper5();
+          if (window.lucide) window.lucide.createIcons();
+        });
+
+        document.getElementById('phrasal-search').addEventListener('input', (e) => {
+          state.phrasalSearch = e.target.value;
+          renderPaper5();
+          if (window.lucide) window.lucide.createIcons();
+        });
+
+        document.getElementById('drive-search').addEventListener('input', (e) => {
+          state.driveSearch = e.target.value;
+          renderDrive();
+          if (window.lucide) window.lucide.createIcons();
+        });
+
+        // Filter buttons
+        document.querySelectorAll('.vocab-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.vocabFilter = btn.dataset.filter;
+            document.querySelectorAll('.vocab-filter-btn').forEach((b) => {
+              b.classList.toggle('pill-active', b === btn);
+              b.classList.toggle('pill-inactive', b !== btn);
+            });
+            renderPaper5();
+            if (window.lucide) window.lucide.createIcons();
+          });
+        });
+
+        document.querySelectorAll('.phrasal-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.phrasalFilter = btn.dataset.filter;
+            document.querySelectorAll('.phrasal-filter-btn').forEach((b) => {
+              b.classList.toggle('pill-active', b === btn);
+              b.classList.toggle('pill-inactive', b !== btn);
+            });
+            renderPaper5();
+            if (window.lucide) window.lucide.createIcons();
+          });
+        });
+
+        // Delegated clicks inside main
+        document.querySelector('main').addEventListener('click', (e) => {
+          const checkBtn = e.target.closest('.check-toggle-btn');
+          if (checkBtn && checkBtn.dataset.checkKey) {
+            toggleChecked(checkBtn.dataset.checkKey);
+            return;
+          }
+
+          const driveCatBtn = e.target.closest('.drive-cat-btn');
+          if (driveCatBtn && driveCatBtn.dataset.driveCat) {
+            state.driveCategory = driveCatBtn.dataset.driveCat;
+            renderDrive();
+            if (window.lucide) window.lucide.createIcons();
+            return;
+          }
+
+          const paperJumpBtn = e.target.closest('.paper-jump-btn');
+          if (paperJumpBtn) {
+            setActiveTab(paperJumpBtn.dataset.jumpTab, paperJumpBtn.dataset.jumpCat || '全部');
+            return;
+          }
+
+          const p5AnchorBtn = e.target.closest('.p5-anchor-btn');
+          if (p5AnchorBtn && p5AnchorBtn.dataset.jumpAnchor) {
+            const anchorId = p5AnchorBtn.dataset.jumpAnchor;
+            setActiveTab('paper5');
+            setTimeout(() => {
+              const targetEl = document.getElementById(anchorId);
+              if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+            }, 60);
+          }
+        });
+
+        // Reset modal
+        const modal = document.getElementById('reset-modal');
+        document.getElementById('btn-open-reset').addEventListener('click', () => {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+        document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        });
+        document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+          state.checked = {};
+          saveState();
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          renderAll();
+        });
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
+        });
+      }
+
+      loadState();
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
